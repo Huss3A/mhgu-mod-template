@@ -2,7 +2,7 @@ name: Publish mod
 
 on:
   push:
-    paths: ["*.zip"]
+    paths: ["*.zip", "*.7z", "*.rar"]
 
 permissions:
   contents: write
