@@ -149,15 +149,22 @@ def message(title, body):
     run("gh", "issue", "create", "--title", title, "--body", body)
 
 
+def credit():
+    # The mod list searches READMEs for this sentence, since a workflow can't add a topic to its repo.
+    template = os.environ.get("TEMPLATE", "").strip()
+    return f"\nMade with the MHGU mod template ([get it here](https://github.com/{template})).\n" if template else ""
+
+
 def listing_message(name, page):
     registry = os.environ.get("REGISTRY", "").strip()
     if not registry:
         return "Your mod is published. Share this link:\n\n" + page + "/releases/latest"
     query = urlencode({"template": "submit-mod.yml", "title": f"[Mod] {name}", "repo": page})
     return (
-        f"Your mod is published. One last step: "
-        f"**[ask for it to be listed](https://github.com/{registry}/issues/new?{query})**.\n\n"
-        "You only do this once. Later versions are picked up by themselves "
+        "Your mod is published. It will be found and put up for approval by itself, usually within a few hours.\n\n"
+        f"Want to choose its category and where it plays? "
+        f"**[Fill in this short form](https://github.com/{registry}/issues/new?{query})** instead of waiting.\n\n"
+        "Later versions are picked up by themselves "
         f"([how to update]({page}/blob/HEAD/UPDATING.md))."
     )
 
@@ -181,7 +188,7 @@ def publish(zips, owner, repo, description):
     if readme.exists() and STARTER_MARK in readme.read_text("utf-8"):
         about = str(manifest.get("description") or description or "").strip()
         readme.write_text(
-            f"# {name}\n\n{about}\n\n**[Download the latest version]({page}/releases/latest)**\n", "utf-8")
+            f"# {name}\n\n{about}\n\n**[Download the latest version]({page}/releases/latest)**\n{credit()}", "utf-8")
     if not tags:
         message(f"{name} is published", listing_message(name, page))
 
