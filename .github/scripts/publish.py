@@ -185,6 +185,7 @@ def listing_message(name, page):
         "Your mod is published. It will be found and put up for approval by itself, usually within a few hours.\n\n"
         f"Want to choose its category and where it plays? "
         f"**[Fill in this short form](https://github.com/{registry}/issues/new?{query})** instead of waiting.\n\n"
+        f"Got pictures? **[Add them here]({page}/upload/main/screenshots)** and they'll show up next to your mod.\n\n"
         "Later versions are picked up by themselves "
         f"([how to update]({page}/blob/HEAD/UPDATING.md))."
     )
@@ -221,6 +222,8 @@ def tidy_up(uploads):
     run("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     run("git", "add", "-A")
     run("git", "commit", "-m", "Tidy up after publishing")
+    # Someone may have added pictures in the meantime.
+    run("git", "pull", "--rebase")
     run("git", "push")
 
 

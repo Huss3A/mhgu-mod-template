@@ -9,6 +9,8 @@ That's it. In about a minute your mod is published, and you'll get a message und
 
 If something is wrong with the file, the message tells you what to fix.
 
+**Want pictures of your mod on the site?** [Add them to the `screenshots` folder](../../upload/main/screenshots), now or later.
+
 **Good to know**
 
 - Upload one file at a time, up to 25 MB, without a password.
