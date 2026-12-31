@@ -1,0 +1,16 @@
+<!-- starter: this page is replaced when your first version is published -->
+# Almost there: add your mod
+
+1. **[Open the upload page](../../upload/main)**
+2. Drag your mod's `.zip` file into the box.
+3. Press the green **Commit changes** button.
+
+That's it. In about a minute your mod is published, and you'll get a message under **Issues** with the last step.
+
+If something is wrong with the zip, the message tells you what to fix.
+
+**Good to know**
+
+- Upload one zip at a time, up to 25 MB.
+- Never include game files (`.nsp`, `.xci`) or console keys.
+- No `manifest.json` in your zip? One is made for you.

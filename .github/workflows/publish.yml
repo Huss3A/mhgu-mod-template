@@ -1,0 +1,25 @@
+name: Publish mod
+
+on:
+  push:
+    paths: ["*.zip"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - run: python3 .github/scripts/publish.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # The mod list's own repo, as owner/name.
+          REGISTRY: Huss3A/mhgu-mod-registry
